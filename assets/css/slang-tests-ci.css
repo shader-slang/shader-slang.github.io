@@ -44,6 +44,7 @@
 #ci-tracker .ci-cell[data-level="zero"] { background: #f6f7f8; }
 #ci-tracker .ci-search { flex: 1 1 20rem; }
 #ci-tracker #ci-files td:first-child { overflow-wrap: anywhere; min-width: 15rem; }
+#ci-tracker #ci-jobs td:first-child { min-width: 24rem; }
 #ci-tracker .ci-case-name { overflow-wrap: anywhere; min-width: 20rem; }
 #ci-tracker .ci-case-name details { margin-top: .5rem; }
 #ci-tracker .ci-case-name summary { cursor: pointer; color: #105f65; }

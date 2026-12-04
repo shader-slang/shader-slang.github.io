@@ -6,6 +6,12 @@ The Jekyll page at `/slang-tests-ci/` reads generated data from
 refreshes the public data. It also supports manual dispatch. The workflow retains
 one history entry per run and skips unchanged runs.
 
+At implementation time (December 4, 2026), GitHub Actions was disabled for the
+website repository. The refresh workflow and PR checks need Actions enabled
+before they can run. Enabling it is a repository-wide setting and is not changed
+by this pull request. Publishing this page uses the website's existing Pages
+configuration; no hosting or access settings are changed.
+
 For a local refresh, use an existing Slang git checkout, Python 3.10+, git, and an
 authenticated GitHub CLI:
 
