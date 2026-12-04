@@ -5,3 +5,5 @@ _site/
 upgrade-site.sh
 docs/_build
 *.pyc
+output/
+__pycache__/

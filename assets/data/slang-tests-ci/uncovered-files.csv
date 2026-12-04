@@ -1,0 +1,4 @@
+﻿path,active_directives,disabled_directives,ignore_file,eligible,executed_anywhere,executed_os,executed_backends,observed_cases
+tests/cooperative-matrix/fp8.slang,1,0,False,True,False,,,4
+tests/hlsl-intrinsic/ray-tracing/rt-cluster-intrinsics-chit.slang,1,0,False,True,False,,,1
+tests/hlsl-intrinsic/shader-execution-reordering/hit-object-array.slang,1,1,False,True,False,,,2

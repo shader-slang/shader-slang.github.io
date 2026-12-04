@@ -1,0 +1,355 @@
+{
+  "repo": "shader-slang/slang",
+  "run_id": "47256614854",
+  "run_url": "https://github.com/shader-slang/slang/actions/runs/47256614854",
+  "run_created": "2026-12-04T03:06:06Z",
+  "conclusion": "success",
+  "tested_revision": "5966d0f13333e5c3cad0a82d7d28c77a757305d6",
+  "pr_head_revision": "6d34cfeaa91848cfe3b249b30f32fc706e124126",
+  "inventory_files": 5615,
+  "active_files": 5468,
+  "active_directives": 10286,
+  "disabled_directives": 529,
+  "disabled_or_ignored_files": 147,
+  "observed_unique_cases": 22463,
+  "jobs": 16,
+  "matrix": [
+    {
+      "os": "linux",
+      "backend": "ALL",
+      "executed_cases": 15566,
+      "observed_case_universe": 22463,
+      "case_coverage_pct": 69.3
+    },
+    {
+      "os": "linux",
+      "backend": "No render API",
+      "executed_cases": 7045,
+      "observed_case_universe": 7569,
+      "case_coverage_pct": 93.08
+    },
+    {
+      "os": "linux",
+      "backend": "cpu",
+      "executed_cases": 1611,
+      "observed_case_universe": 1714,
+      "case_coverage_pct": 93.99
+    },
+    {
+      "os": "linux",
+      "backend": "cuda",
+      "executed_cases": 1964,
+      "observed_case_universe": 2043,
+      "case_coverage_pct": 96.13
+    },
+    {
+      "os": "linux",
+      "backend": "dx11",
+      "executed_cases": 0,
+      "observed_case_universe": 1372,
+      "case_coverage_pct": 0.0
+    },
+    {
+      "os": "linux",
+      "backend": "dx12",
+      "executed_cases": 0,
+      "observed_case_universe": 1654,
+      "case_coverage_pct": 0.0
+    },
+    {
+      "os": "linux",
+      "backend": "glsl",
+      "executed_cases": 1540,
+      "observed_case_universe": 1553,
+      "case_coverage_pct": 99.16
+    },
+    {
+      "os": "linux",
+      "backend": "llvm",
+      "executed_cases": 1399,
+      "observed_case_universe": 1486,
+      "case_coverage_pct": 94.15
+    },
+    {
+      "os": "linux",
+      "backend": "metal",
+      "executed_cases": 0,
+      "observed_case_universe": 1615,
+      "case_coverage_pct": 0.0
+    },
+    {
+      "os": "linux",
+      "backend": "mtl",
+      "executed_cases": 0,
+      "observed_case_universe": 9,
+      "case_coverage_pct": 0.0
+    },
+    {
+      "os": "linux",
+      "backend": "vk",
+      "executed_cases": 2007,
+      "observed_case_universe": 2094,
+      "case_coverage_pct": 95.85
+    },
+    {
+      "os": "linux",
+      "backend": "wgpu",
+      "executed_cases": 0,
+      "observed_case_universe": 1354,
+      "case_coverage_pct": 0.0
+    },
+    {
+      "os": "windows",
+      "backend": "ALL",
+      "executed_cases": 19505,
+      "observed_case_universe": 22463,
+      "case_coverage_pct": 86.83
+    },
+    {
+      "os": "windows",
+      "backend": "No render API",
+      "executed_cases": 7136,
+      "observed_case_universe": 7569,
+      "case_coverage_pct": 94.28
+    },
+    {
+      "os": "windows",
+      "backend": "cpu",
+      "executed_cases": 1611,
+      "observed_case_universe": 1714,
+      "case_coverage_pct": 93.99
+    },
+    {
+      "os": "windows",
+      "backend": "cuda",
+      "executed_cases": 1777,
+      "observed_case_universe": 2043,
+      "case_coverage_pct": 86.98
+    },
+    {
+      "os": "windows",
+      "backend": "dx11",
+      "executed_cases": 1332,
+      "observed_case_universe": 1372,
+      "case_coverage_pct": 97.08
+    },
+    {
+      "os": "windows",
+      "backend": "dx12",
+      "executed_cases": 1575,
+      "observed_case_universe": 1654,
+      "case_coverage_pct": 95.22
+    },
+    {
+      "os": "windows",
+      "backend": "glsl",
+      "executed_cases": 1542,
+      "observed_case_universe": 1553,
+      "case_coverage_pct": 99.29
+    },
+    {
+      "os": "windows",
+      "backend": "llvm",
+      "executed_cases": 1399,
+      "observed_case_universe": 1486,
+      "case_coverage_pct": 94.15
+    },
+    {
+      "os": "windows",
+      "backend": "metal",
+      "executed_cases": 0,
+      "observed_case_universe": 1615,
+      "case_coverage_pct": 0.0
+    },
+    {
+      "os": "windows",
+      "backend": "mtl",
+      "executed_cases": 0,
+      "observed_case_universe": 9,
+      "case_coverage_pct": 0.0
+    },
+    {
+      "os": "windows",
+      "backend": "vk",
+      "executed_cases": 1826,
+      "observed_case_universe": 2094,
+      "case_coverage_pct": 87.2
+    },
+    {
+      "os": "windows",
+      "backend": "wgpu",
+      "executed_cases": 1307,
+      "observed_case_universe": 1354,
+      "case_coverage_pct": 96.53
+    },
+    {
+      "os": "macos",
+      "backend": "ALL",
+      "executed_cases": 11682,
+      "observed_case_universe": 22463,
+      "case_coverage_pct": 52.01
+    },
+    {
+      "os": "macos",
+      "backend": "No render API",
+      "executed_cases": 7111,
+      "observed_case_universe": 7569,
+      "case_coverage_pct": 93.95
+    },
+    {
+      "os": "macos",
+      "backend": "cpu",
+      "executed_cases": 1612,
+      "observed_case_universe": 1714,
+      "case_coverage_pct": 94.05
+    },
+    {
+      "os": "macos",
+      "backend": "cuda",
+      "executed_cases": 0,
+      "observed_case_universe": 2043,
+      "case_coverage_pct": 0.0
+    },
+    {
+      "os": "macos",
+      "backend": "dx11",
+      "executed_cases": 0,
+      "observed_case_universe": 1372,
+      "case_coverage_pct": 0.0
+    },
+    {
+      "os": "macos",
+      "backend": "dx12",
+      "executed_cases": 0,
+      "observed_case_universe": 1654,
+      "case_coverage_pct": 0.0
+    },
+    {
+      "os": "macos",
+      "backend": "glsl",
+      "executed_cases": 0,
+      "observed_case_universe": 1553,
+      "case_coverage_pct": 0.0
+    },
+    {
+      "os": "macos",
+      "backend": "llvm",
+      "executed_cases": 1401,
+      "observed_case_universe": 1486,
+      "case_coverage_pct": 94.28
+    },
+    {
+      "os": "macos",
+      "backend": "metal",
+      "executed_cases": 1554,
+      "observed_case_universe": 1615,
+      "case_coverage_pct": 96.22
+    },
+    {
+      "os": "macos",
+      "backend": "mtl",
+      "executed_cases": 4,
+      "observed_case_universe": 9,
+      "case_coverage_pct": 44.44
+    },
+    {
+      "os": "macos",
+      "backend": "vk",
+      "executed_cases": 0,
+      "observed_case_universe": 2094,
+      "case_coverage_pct": 0.0
+    },
+    {
+      "os": "macos",
+      "backend": "wgpu",
+      "executed_cases": 0,
+      "observed_case_universe": 1354,
+      "case_coverage_pct": 0.0
+    },
+    {
+      "os": "ALL",
+      "backend": "ALL",
+      "executed_cases": 21586,
+      "observed_case_universe": 22463,
+      "case_coverage_pct": 96.1
+    },
+    {
+      "os": "ALL",
+      "backend": "No render API",
+      "executed_cases": 7278,
+      "observed_case_universe": 7569,
+      "case_coverage_pct": 96.16
+    },
+    {
+      "os": "ALL",
+      "backend": "cpu",
+      "executed_cases": 1612,
+      "observed_case_universe": 1714,
+      "case_coverage_pct": 94.05
+    },
+    {
+      "os": "ALL",
+      "backend": "cuda",
+      "executed_cases": 1967,
+      "observed_case_universe": 2043,
+      "case_coverage_pct": 96.28
+    },
+    {
+      "os": "ALL",
+      "backend": "dx11",
+      "executed_cases": 1332,
+      "observed_case_universe": 1372,
+      "case_coverage_pct": 97.08
+    },
+    {
+      "os": "ALL",
+      "backend": "dx12",
+      "executed_cases": 1575,
+      "observed_case_universe": 1654,
+      "case_coverage_pct": 95.22
+    },
+    {
+      "os": "ALL",
+      "backend": "glsl",
+      "executed_cases": 1543,
+      "observed_case_universe": 1553,
+      "case_coverage_pct": 99.36
+    },
+    {
+      "os": "ALL",
+      "backend": "llvm",
+      "executed_cases": 1401,
+      "observed_case_universe": 1486,
+      "case_coverage_pct": 94.28
+    },
+    {
+      "os": "ALL",
+      "backend": "metal",
+      "executed_cases": 1554,
+      "observed_case_universe": 1615,
+      "case_coverage_pct": 96.22
+    },
+    {
+      "os": "ALL",
+      "backend": "mtl",
+      "executed_cases": 4,
+      "observed_case_universe": 9,
+      "case_coverage_pct": 44.44
+    },
+    {
+      "os": "ALL",
+      "backend": "vk",
+      "executed_cases": 2013,
+      "observed_case_universe": 2094,
+      "case_coverage_pct": 96.13
+    },
+    {
+      "os": "ALL",
+      "backend": "wgpu",
+      "executed_cases": 1307,
+      "observed_case_universe": 1354,
+      "case_coverage_pct": 96.53
+    }
+  ],
+  "generated_utc": "2026-12-04T07:55:51.722578+00:00"
+}

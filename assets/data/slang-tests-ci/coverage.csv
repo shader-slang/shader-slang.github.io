@@ -1,0 +1,49 @@
+﻿os,backend,executed_cases,observed_case_universe,case_coverage_pct
+linux,ALL,15566,22463,69.3
+linux,No render API,7045,7569,93.08
+linux,cpu,1611,1714,93.99
+linux,cuda,1964,2043,96.13
+linux,dx11,0,1372,0.0
+linux,dx12,0,1654,0.0
+linux,glsl,1540,1553,99.16
+linux,llvm,1399,1486,94.15
+linux,metal,0,1615,0.0
+linux,mtl,0,9,0.0
+linux,vk,2007,2094,95.85
+linux,wgpu,0,1354,0.0
+windows,ALL,19505,22463,86.83
+windows,No render API,7136,7569,94.28
+windows,cpu,1611,1714,93.99
+windows,cuda,1777,2043,86.98
+windows,dx11,1332,1372,97.08
+windows,dx12,1575,1654,95.22
+windows,glsl,1542,1553,99.29
+windows,llvm,1399,1486,94.15
+windows,metal,0,1615,0.0
+windows,mtl,0,9,0.0
+windows,vk,1826,2094,87.2
+windows,wgpu,1307,1354,96.53
+macos,ALL,11682,22463,52.01
+macos,No render API,7111,7569,93.95
+macos,cpu,1612,1714,94.05
+macos,cuda,0,2043,0.0
+macos,dx11,0,1372,0.0
+macos,dx12,0,1654,0.0
+macos,glsl,0,1553,0.0
+macos,llvm,1401,1486,94.28
+macos,metal,1554,1615,96.22
+macos,mtl,4,9,44.44
+macos,vk,0,2094,0.0
+macos,wgpu,0,1354,0.0
+ALL,ALL,21586,22463,96.1
+ALL,No render API,7278,7569,96.16
+ALL,cpu,1612,1714,94.05
+ALL,cuda,1967,2043,96.28
+ALL,dx11,1332,1372,97.08
+ALL,dx12,1575,1654,95.22
+ALL,glsl,1543,1553,99.36
+ALL,llvm,1401,1486,94.28
+ALL,metal,1554,1615,96.22
+ALL,mtl,4,9,44.44
+ALL,vk,2013,2094,96.13
+ALL,wgpu,1307,1354,96.53
