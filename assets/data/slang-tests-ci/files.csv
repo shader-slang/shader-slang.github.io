@@ -692,7 +692,7 @@ tests/bugs/gh-171.slang,1,0,False,True,True,windows,No render API,1
 tests/bugs/gh-172.slang,1,0,False,True,True,windows,No render API,1
 tests/bugs/gh-1990.slang,3,0,False,True,True,linux;windows,dx11;dx12;vk,3
 tests/bugs/gh-2936.slang,1,0,False,True,True,linux;macos;windows,cpu;cuda;dx11;dx12;glsl;llvm;metal;vk;wgpu,9
-tests/bugs/gh-295.hlsl,1,0,False,True,False,,,0
+tests/bugs/gh-295.hlsl,1,0,True,False,False,,,0
 tests/bugs/gh-2959.slang,2,0,False,True,True,linux;macos;windows,cpu;cuda;dx11;dx12;glsl;llvm;metal;vk;wgpu,10
 tests/bugs/gh-3075.slang,3,0,False,True,True,linux;windows,dx11;dx12;vk,3
 tests/bugs/gh-3085.slang,1,0,False,True,True,linux;macos;windows,No render API,1
@@ -877,7 +877,7 @@ tests/bugs/gradient-texture-one-texel.slang,1,0,False,True,True,linux;macos;wind
 tests/bugs/half-coercion.slang,1,0,False,True,True,linux;macos;windows,No render API,1
 tests/bugs/implicit-cast.slang,1,0,False,True,True,linux;macos;windows,cpu;cuda;dx11;dx12;glsl;llvm;metal;vk;wgpu,9
 tests/bugs/implicit-conversion-binary-op.hlsl,1,0,False,True,True,windows,No render API,1
-tests/bugs/import-overload-error.hlsl,1,0,False,True,False,,,0
+tests/bugs/import-overload-error.hlsl,1,0,True,False,False,,,0
 tests/bugs/import-with-error.slang,1,0,False,True,True,linux;macos;windows,No render API,1
 tests/bugs/inf-float-literal.slang,1,0,False,True,True,linux;macos;windows,cpu;cuda;dx11;dx12;glsl;llvm;metal;vk;wgpu,9
 tests/bugs/infer-var-type-constant-folding.slang,1,0,False,True,True,linux;macos;windows,cpu;cuda;dx11;dx12;glsl;llvm;metal;vk;wgpu,9
@@ -899,7 +899,7 @@ tests/bugs/load-store-redundancy-dominance.slang,1,0,False,True,True,linux;macos
 tests/bugs/lookup-generic-func-with-enum-param.slang,1,0,False,True,True,linux;macos;windows,cpu;cuda;dx11;dx12;glsl;llvm;metal;vk;wgpu,9
 tests/bugs/loop-optimize.slang,1,0,False,True,True,linux;macos;windows,cpu;cuda;dx11;dx12;glsl;llvm;metal;vk;wgpu,9
 tests/bugs/matrix-divided-by-scalar.slang,1,0,False,True,True,linux;macos;windows,cpu;cuda;dx11;dx12;glsl;llvm;metal;vk;wgpu,9
-tests/bugs/matrix-mult.glsl,1,0,False,True,False,,,0
+tests/bugs/matrix-mult.glsl,1,0,True,False,False,,,0
 tests/bugs/matrix-reshape.slang,1,0,False,True,True,linux;macos;windows,cpu;cuda;dx11;dx12;glsl;llvm;metal;vk;wgpu,9
 tests/bugs/matrix-scalar-comparison-clip.slang,2,0,False,True,True,linux;macos;windows,No render API,2
 tests/bugs/matrix-scalar-comparison.slang,5,0,False,True,True,linux;macos;windows,No render API;cpu;cuda;dx11;dx12;glsl;llvm;metal;vk;wgpu,13
@@ -4894,7 +4894,7 @@ tests/reflection/cross-compile.slang,1,0,False,True,True,linux;macos;windows,No 
 tests/reflection/default-space.slang,1,0,False,True,True,linux;macos;windows,No render API,1
 tests/reflection/explicit-register-space.slang,1,0,False,True,True,linux;macos;windows,No render API,1
 tests/reflection/global-type-params.slang,1,0,False,True,True,linux;macos;windows,No render API,1
-tests/reflection/global-uniforms.hlsl,1,0,False,True,False,,,0
+tests/reflection/global-uniforms.hlsl,1,0,True,False,False,,,0
 tests/reflection/int-matrix-buffer-layout.slang,2,0,False,True,True,linux;macos;windows,No render API,2
 tests/reflection/ir-type-alignment-attr-existential.slang,1,0,False,True,True,linux;macos;windows,No render API,1
 tests/reflection/ir-type-alignment-attr.slang,1,0,False,True,True,linux;macos;windows,No render API,1
@@ -4946,8 +4946,8 @@ tests/render/multiple-stage-io-locations.slang,1,4,False,True,True,windows,dx11;
 tests/render/nointerpolation.hlsl,1,4,False,True,True,windows,dx11;dx12;wgpu,9
 tests/render/render0.hlsl,1,4,False,True,True,windows,dx11;dx12;wgpu,9
 tests/render/update-failure-propagates.slang,1,0,False,True,True,linux;macos;windows,cpu;cuda;dx11;dx12;glsl;llvm;metal;vk;wgpu,9
-tests/rewriter/error0.hlsl,1,0,False,True,False,,,0
-tests/rewriter/gh-160.hlsl,1,0,False,True,False,,,0
+tests/rewriter/error0.hlsl,1,0,True,False,False,,,0
+tests/rewriter/gh-160.hlsl,1,0,True,False,False,,,0
 tests/rewriter/type-splitting.hlsl,1,0,False,True,True,windows,No render API,1
 tests/serialization/effective-this-param-info.slang,3,0,False,True,True,linux;macos;windows,No render API;cpu;cuda;dx11;dx12;glsl;llvm;metal;vk;wgpu,11
 tests/serialization/extern/extern-test.slang,3,0,False,True,True,linux;macos;windows,No render API;cpu;cuda;dx11;dx12;glsl;llvm;metal;vk;wgpu,11

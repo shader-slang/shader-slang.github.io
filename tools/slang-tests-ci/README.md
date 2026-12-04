@@ -51,9 +51,8 @@ result CSVs are not published.
   anywhere in the selected run, including ignored cases. This denominator cannot
   reveal variants excluded from every job. Backend percentages restrict the
   denominator to that backend's observed cases.
-- File percentages divide files with execution by the active source-file
-  inventory. That inventory is scanned at the actual merge commit recorded in
-  every job's `GITHUB_SHA`, rather than the run metadata's PR head. UTF-16 BOMs,
+- The source inventory uses the actual merge commit recorded in every job's
+  `GITHUB_SHA`. UTF-16 BOMs,
   enabled/disabled TEST and DIAGNOSTIC_TEST directives, TEST_IGNORE_FILE, and the
   runner's allowed file extensions are recognized. Directive counts describe
   the source inventory; they are not expanded case counts.

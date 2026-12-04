@@ -40,6 +40,9 @@ class TestResults(unittest.TestCase):
             "tests/utf16.slang": "// TEST:SIMPLE: -target hlsl\n".encode("utf-16"),
             "tests/disabled.slang": b"///DISABLE_TEST:SIMPLE:\n",
             "tests/ignored.slang": b"//TEST:SIMPLE:\n//TEST_IGNORE_FILE:\n",
+            "tests/ignored-bare.hlsl": b"//TEST:SIMPLE:\r\n/// TEST_IGNORE_FILE\r\n",
+            "tests/ignored-eof.hlsl": b"//TEST:SIMPLE:\n//TEST_IGNORE_FILE",
+            "tests/similar-marker.hlsl": b"//TEST:SIMPLE:\n//TEST_IGNORE_FILE_OTHER:\n",
             "tests/multi.hlsl": b"//TEST:SIMPLE:\n//DIAGNOSTIC_TEST:SIMPLE:\n//DISABLE_TEST:SIMPLE:\n",
             "tests/helper.txt": b"//TEST:SIMPLE:\n",
         }
@@ -52,6 +55,9 @@ class TestResults(unittest.TestCase):
             rows = track.inventory(Path("."), "revision")
         self.assertTrue(rows["tests/utf16.slang"]["eligible"])
         self.assertFalse(rows["tests/ignored.slang"]["eligible"])
+        self.assertFalse(rows["tests/ignored-bare.hlsl"]["eligible"])
+        self.assertFalse(rows["tests/ignored-eof.hlsl"]["eligible"])
+        self.assertTrue(rows["tests/similar-marker.hlsl"]["eligible"])
         self.assertFalse(rows["tests/disabled.slang"]["eligible"])
         self.assertNotIn("tests/helper.txt", rows)
         self.assertEqual(rows["tests/multi.hlsl"]["active_directives"], 2)

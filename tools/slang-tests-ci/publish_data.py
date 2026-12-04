@@ -17,7 +17,6 @@ def validate(data):
     assert sum(row["eligible"] for row in data["files"]) == summary["active_files"], "Inventory mismatch"
     for row in summary["matrix"]:
         assert 0 <= row["executed_cases"] <= row["observed_case_universe"]
-        assert 0 <= row["active_files_executed"] <= row["active_files_total"]
     for job in data["jobs"]:
         assert job["observed_cases"] == job["executed_cases"] + job["ignored_cases"]
         assert sum(row["observed"] for row in job["backend_counts"].values()) == job["observed_cases"]

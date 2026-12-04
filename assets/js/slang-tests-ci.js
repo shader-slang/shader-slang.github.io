@@ -25,19 +25,13 @@
 
   function renderMatrix() {
     const {os, backend} = selected();
-    const metric = el("metric").value;
     const systems = os === "ALL" ? ["linux", "windows", "macos", "ALL"] : [os, "ALL"];
     const backends = backend === "ALL" ? [...new Set(data.summary.matrix.map((row) => row.backend))].filter((b) => b !== "ALL") : [backend];
-    el("matrix-note").textContent = metric === "cases"
-      ? "Each cell shows executed cases / cases with that API or path observed anywhere in this CI run, plus the percentage. Ignored cases remain in the denominator."
-      : `Each cell shows active files with an executed case on that API or path / all ${number(data.summary.active_files)} active test files, plus the percentage. A file can appear in several rows.`;
     el("matrix-head").innerHTML = `<tr><th scope="col">Render API / path</th>${systems.map((s) => `<th scope="col">${names[s]}</th>`).join("")}</tr>`;
     el("matrix").innerHTML = backends.map((b) => `<tr><th scope="row">${safe(backendNames[b] || b)}</th>${systems.map((s) => {
       const row = matrix(s, b);
-      const count = metric === "cases" ? row.executed_cases : row.active_files_executed;
-      const total = metric === "cases" ? row.observed_case_universe : row.active_files_total;
-      const pct = metric === "cases" ? row.case_coverage_pct : row.file_coverage_pct;
-      return `<td class="ci-cell ci-number" data-level="${pct === 0 ? "zero" : pct >= 90 ? "high" : "some"}"><strong>${number(count)} / ${number(total)}</strong><span>${percent(pct)}</span></td>`;
+      const {executed_cases: count, observed_case_universe: total, case_coverage_pct: percentExecuted} = row;
+      return `<td class="ci-cell ci-number" data-level="${percentExecuted === 0 ? "zero" : percentExecuted >= 90 ? "high" : "some"}"><strong>${number(count)} / ${number(total)}</strong><span>${percent(percentExecuted)}</span></td>`;
     }).join("")}</tr>`).join("");
   }
 
@@ -102,15 +96,15 @@
     const selection = selected();
     const total = matrix(selection.os, selection.backend);
     el("stats").innerHTML = [
+      [number(total.executed_cases), `Cases executed · ${names[selection.os]} · ${selection.backend === "ALL" ? "all APIs and paths" : backendNames[selection.backend] || selection.backend}`],
+      [number(total.observed_case_universe), "Total test cases"],
       [number(data.summary.active_files), "Active test files in the inventory"],
-      [number(data.summary.active_directives), "Enabled test directives"],
-      [number(total.executed_cases), `Distinct cases executed · ${names[selection.os]} · ${selection.backend === "ALL" ? "all APIs and paths" : backendNames[selection.backend] || selection.backend}`],
-      [percent(total.case_coverage_pct), `Expanded case coverage · ${number(total.observed_case_universe)} observed cases`]
+      [number(data.summary.active_directives), "Enabled test directives"]
     ].map(([value, label]) => `<div class="ci-stat"><strong>${value}</strong><span>${safe(label)}</span></div>`).join("");
     const systems = selection.os === "ALL" ? ["linux", "windows", "macos"] : [selection.os];
     el("os-cards").innerHTML = systems.map((os) => {
       const row = matrix(os, selection.backend);
-      return `<article class="ci-os-card"><h3>${names[os]}</h3><strong>${percent(row.file_coverage_pct)}</strong><p>${number(row.active_files_executed)} / ${number(row.active_files_total)} active files executed</p><div class="ci-progress" aria-hidden="true"><span style="width:${row.file_coverage_pct}%"></span></div><p>${number(row.executed_cases)} / ${number(row.observed_case_universe)} expanded cases · ${percent(row.case_coverage_pct)}</p></article>`;
+      return `<article class="ci-os-card"><h3>${names[os]}</h3><strong>${percent(row.case_coverage_pct)}</strong><div class="ci-progress" aria-hidden="true"><span style="width:${row.case_coverage_pct}%"></span></div><p>${number(row.executed_cases)} / ${number(row.observed_case_universe)} cases executed</p></article>`;
     }).join("");
     renderMatrix(); renderJobs(); renderCases(); renderFiles();
   }
@@ -133,9 +127,8 @@
         option.textContent = backendNames[backend] || backend;
         el("backend").appendChild(option);
       }
-      el("history").innerHTML = [...data.history].sort((a,b) => b.run_created.localeCompare(a.run_created)).map((row) => `<tr><td><a href="https://github.com/${safe(s.repo)}/actions/runs/${safe(row.run_id)}">${safe(row.run_id)}</a></td><td>${safe(row.run_created.replace("T", " ").replace("Z", ""))}</td><td class="ci-number">${number(row.active_files)}</td><td class="ci-number">${percent(row.file_coverage_pct)}</td><td class="ci-number">${percent(row.case_coverage_pct)}</td></tr>`).join("");
+      el("history").innerHTML = [...data.history].sort((a,b) => b.run_created.localeCompare(a.run_created)).map((row) => `<tr><td><a href="https://github.com/${safe(s.repo)}/actions/runs/${safe(row.run_id)}">${safe(row.run_id)}</a></td><td>${safe(row.run_created.replace("T", " ").replace("Z", ""))}</td><td class="ci-number">${number(row.executed_cases)} / ${number(row.observed_cases)}</td><td class="ci-number">${percent(row.case_coverage_pct)}</td></tr>`).join("");
       for (const id of ["os", "backend"]) el(id).addEventListener("change", () => { page = 0; casePage = 0; renderSelection(); });
-      el("metric").addEventListener("change", renderMatrix);
       for (const id of ["config", "arch"]) el(id).addEventListener("change", renderJobs);
       for (const id of ["search", "file-status"]) el(id).addEventListener(id === "search" ? "input" : "change", () => { page = 0; renderFiles(); });
       el("prev").addEventListener("click", () => { page--; renderFiles(); });

@@ -18,7 +18,8 @@ from collections import Counter, defaultdict
 
 RESULT = re.compile(r"(passed|ignored|failed\(expected\)|FAILED) test: '(tests/[^']+)'\s*(?:[0-9.eE+-]+(?:s|ms|us|ns))?\s*")
 DIRECTIVE = re.compile(r"^\s*//[/]*\s*(DISABLE_)?(DIAGNOSTIC_TEST|TEST)(?=\s*[:(])", re.M)
-IGNORE = re.compile(r"^\s*//[/]*\s*TEST_IGNORE_FILE\s*:", re.M)
+# The runner accepts a bare TEST_IGNORE_FILE at the end of a line or file.
+IGNORE = re.compile(r"^[ \t]*///*[ \t]*TEST_IGNORE_FILE(?=[:(]|\r?$)", re.M)
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 EXECUTED = {"passed", "failed(expected)", "FAILED"}
 
@@ -184,13 +185,10 @@ def main():
         for backend in ["ALL", *backends]:
             group = [r for r in selected if backend == "ALL" or r["backend"] == backend]
             executed = {r["test"] for r in group if r["status"] in EXECUTED}
-            paths = {r["path"] for r in group if r["status"] in EXECUTED} & eligible
             denominator = all_names if backend == "ALL" else backend_names[backend]
             matrices.append(dict(os=os_name, backend=backend, executed_cases=len(executed),
                                  observed_case_universe=len(denominator),
-                                 case_coverage_pct=percent(len(executed), len(denominator)),
-                                 active_files_executed=len(paths), active_files_total=len(eligible),
-                                 file_coverage_pct=percent(len(paths), len(eligible))))
+                                 case_coverage_pct=percent(len(executed), len(denominator))))
     executed_files = {r["path"] for r in observations if r["status"] in EXECUTED}
     file_rows = []
     observations_by_file = defaultdict(list)
@@ -218,15 +216,17 @@ def main():
     gaps = [r for r in file_rows if r["eligible"] and not r["executed_anywhere"]]
     write_csv(out / "uncovered-files.csv", gaps, list(file_rows[0]))
     history_path = out / "history.csv"
-    history = list(csv.DictReader(history_path.open(encoding="utf-8-sig", newline=""))) if history_path.exists() else []
-    history = [r for r in history if r["run_id"] != run_id]
     total = next(r for r in matrices if r["os"] == "ALL" and r["backend"] == "ALL")
-    history.append(dict(run_id=run_id, run_created=run["createdAt"], revision=revision,
-                        active_files=len(eligible), executed_files=total["active_files_executed"],
-                        file_coverage_pct=total["file_coverage_pct"],
-                        observed_cases=len(all_names), executed_cases=total["executed_cases"],
-                        case_coverage_pct=total["case_coverage_pct"]))
-    write_csv(history_path, sorted(history, key=lambda r:r["run_created"]))
+    snapshot = dict(run_id=run_id, run_created=run["createdAt"], revision=revision,
+                    observed_cases=len(all_names), executed_cases=total["executed_cases"],
+                    case_coverage_pct=total["case_coverage_pct"])
+    history = [snapshot]
+    if history_path.exists():
+        with history_path.open(encoding="utf-8-sig", newline="") as stream:
+            history.extend({key: row[key] for key in snapshot} for row in csv.DictReader(stream)
+                           if row["run_id"] != run_id)
+    history.sort(key=lambda row: row["run_created"])
+    write_csv(history_path, history)
     dashboard_files = []
     for row in file_rows:
         observations_for_file = observations_by_file[row["path"]]
@@ -260,11 +260,11 @@ def main():
               f"**{len(all_names):,} distinct expanded cases observed** across {len(jobs)} standard CI test jobs.",
               f"Another {summary['disabled_or_ignored_files']:,} files have only disabled directives or TEST_IGNORE_FILE; "
               f"{summary['disabled_directives']:,} disabled directives in the inventory.", "",
-              "## OS coverage", "", "| OS | Active files executed | File coverage | Cases executed / observed universe | Case coverage |",
-              "|---|---:|---:|---:|---:|"]
+              "## Test execution by operating system", "", "| OS | Executed cases / reported cases | Case coverage |",
+              "|---|---:|---:|"]
     for r in matrices:
         if r["backend"] == "ALL":
-            report.append(f"| {r['os']} | {r['active_files_executed']:,} / {r['active_files_total']:,} | {r['file_coverage_pct']}% | {r['executed_cases']:,} / {r['observed_case_universe']:,} | {r['case_coverage_pct']}% |")
+            report.append(f"| {r['os']} | {r['executed_cases']:,} / {r['observed_case_universe']:,} | {r['case_coverage_pct']}% |")
     report += ["", "## Render API execution coverage", "", "Cell = distinct executed cases / cases with that render API or path observed anywhere in this run (percentage).",
                "", "| Render API / path | Observed cases | Linux | Windows | macOS | Any OS |", "|---|---:|---:|---:|---:|---:|"]
     for backend in backends:
@@ -274,7 +274,6 @@ def main():
             row.append(f"{r['executed_cases']:,} ({r['case_coverage_pct']}%)")
         report.append("| " + " | ".join(row) + " |")
     report += ["", "## Counting rules and limits", "",
-               "- File coverage = active source files with at least one executed result / all source files with an enabled TEST or DIAGNOSTIC_TEST directive, excluding TEST_IGNORE_FILE. This does not imply every directive or backend in the file ran.",
                "- Case coverage uses the union of case names actually reported (executed or ignored) across these CI jobs. It is an observed universe, not proof that CI discovered every possible case. Disabled cases can appear as ignored; wholly excluded variants cannot be recovered from logs.",
                "- Executed includes passed, FAILED and failed(expected). Ignored is not executed. This measures execution coverage, not pass rate or code coverage. Retries, GPU tiers, architectures and debug/release are deduplicated by runner case name for coverage; jobs.csv preserves job dimensions.",
                "- The backend column preserves runner render-API / execution-path labels, including vk versus glsl and cpu versus llvm. Unlabelled cases are No render API. Many still generate compiler output such as SPIR-V, HLSL or C++; the result lines do not identify those compiler targets. Multi-API labels remain combined.",
