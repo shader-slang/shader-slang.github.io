@@ -1,0 +1,10 @@
+﻿path,active_directives,disabled_directives,ignore_file,eligible,executed_anywhere,executed_os,executed_backends,observed_cases
+tests/bugs/gh-295.hlsl,1,0,False,True,False,,,0
+tests/bugs/import-overload-error.hlsl,1,0,False,True,False,,,0
+tests/bugs/matrix-mult.glsl,1,0,False,True,False,,,0
+tests/cooperative-matrix/fp8.slang,1,0,False,True,False,,,4
+tests/hlsl-intrinsic/ray-tracing/rt-cluster-intrinsics-chit.slang,1,0,False,True,False,,,1
+tests/hlsl-intrinsic/shader-execution-reordering/hit-object-array.slang,1,1,False,True,False,,,2
+tests/reflection/global-uniforms.hlsl,1,0,False,True,False,,,0
+tests/rewriter/error0.hlsl,1,0,False,True,False,,,0
+tests/rewriter/gh-160.hlsl,1,0,False,True,False,,,0

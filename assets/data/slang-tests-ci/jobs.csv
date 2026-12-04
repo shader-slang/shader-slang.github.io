@@ -1,0 +1,17 @@
+﻿job,os,config,arch,tier,conclusion,observed_cases,executed_cases,ignored_cases,job_url
+test-linux-debug-gcc-aarch64-cpu,linux,debug,aarch64,cpu,success,10848,9760,1088,https://github.com/shader-slang/slang/actions/runs/47256614854/job/144787480606
+test-linux-release-gcc-aarch64-cpu,linux,release,aarch64,cpu,success,10851,9763,1088,https://github.com/shader-slang/slang/actions/runs/47256614854/job/144787710980
+test-windows-release-cl-x86_64-t4,windows,release,x86_64,t4,success,17191,9436,7755,https://github.com/shader-slang/slang/actions/runs/47256614854/job/144791280586
+test-windows-release-cl-x86_64-cpu,windows,release,x86_64,cpu,success,10851,10085,766,https://github.com/shader-slang/slang/actions/runs/47256614854/job/144791280689
+test-windows-debug-cl-x86_64-cpu,windows,debug,x86_64,cpu,success,10848,10082,766,https://github.com/shader-slang/slang/actions/runs/47256614854/job/144794425084
+test-windows-debug-cl-x86_64-t4,windows,debug,x86_64,t4,success,17189,9436,7753,https://github.com/shader-slang/slang/actions/runs/47256614854/job/144794425151
+test-macos-debug-clang-aarch64,macos,debug,aarch64,metal,success,18013,11676,6337,https://github.com/shader-slang/slang/actions/runs/47256614854/job/144794481147
+test-linux-debug-gcc-x86_64-sm80,linux,debug,x86_64,sm80,success,407,309,98,https://github.com/shader-slang/slang/actions/runs/47256614854/job/144794964333
+test-linux-debug-gcc-x86_64-t4,linux,debug,x86_64,t4,success,12825,5210,7615,https://github.com/shader-slang/slang/actions/runs/47256614854/job/144794964349
+test-linux-debug-gcc-x86_64-cpu,linux,debug,x86_64,cpu,success,10848,9983,865,https://github.com/shader-slang/slang/actions/runs/47256614854/job/144794964461
+test-linux-release-gcc-x86_64-t4,linux,release,x86_64,t4,success,12827,5210,7617,https://github.com/shader-slang/slang/actions/runs/47256614854/job/144795551372
+test-linux-release-gcc-x86_64-sm80,linux,release,x86_64,sm80,success,486,387,99,https://github.com/shader-slang/slang/actions/runs/47256614854/job/144795551422
+test-linux-release-gcc-x86_64-cpu,linux,release,x86_64,cpu,success,10851,9986,865,https://github.com/shader-slang/slang/actions/runs/47256614854/job/144795551533
+test-windows-debug-cl-aarch64-cpu,windows,debug,aarch64,cpu,success,10848,10040,808,https://github.com/shader-slang/slang/actions/runs/47256614854/job/144796190783
+test-macos-release-clang-aarch64,macos,release,aarch64,metal,success,18097,11682,6415,https://github.com/shader-slang/slang/actions/runs/47256614854/job/144796671085
+test-windows-release-cl-aarch64-cpu,windows,release,aarch64,cpu,success,10851,10043,808,https://github.com/shader-slang/slang/actions/runs/47256614854/job/144797141348

@@ -1,0 +1,111 @@
+name: Refresh Slang CI test coverage
+
+on:
+  schedule:
+    - cron: '25 6 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/slang-tests-ci.yml'
+      - 'tools/slang-tests-ci/**'
+      - 'slang-tests-ci.html'
+      - 'assets/js/slang-tests-ci.js'
+      - 'assets/data/slang-tests-ci/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: slang-tests-ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test log parsing and inventory
+        run: python -m unittest discover -s tools/slang-tests-ci -v
+      - name: Check dashboard script
+        run: node --check assets/js/slang-tests-ci.js
+      - name: Validate published coverage data
+        run: |
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0, 'tools/slang-tests-ci')
+          from publish_data import validate
+          with open('assets/data/slang-tests-ci/dashboard.json') as f:
+              validate(json.load(f))
+          PY
+
+  refresh:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: website
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Find latest successful standard CI run
+        id: latest
+        working-directory: website
+        run: |
+          run_id=$(gh run list -R shader-slang/slang --workflow ci.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          test -n "$run_id" && test "$run_id" != 'null'
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          current=$(python -c "import json; print(json.load(open('assets/data/slang-tests-ci/summary.json'))['run_id'])")
+          if [ "$run_id" != "$current" ]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.latest.outputs.changed == 'true'
+        with:
+          repository: shader-slang/slang
+          path: slang
+          filter: blob:none
+          persist-credentials: false
+      - name: Generate coverage from CI logs
+        if: steps.latest.outputs.changed == 'true'
+        env:
+          CI_RUN_ID: ${{ steps.latest.outputs.run_id }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/coverage"
+          cp website/assets/data/slang-tests-ci/history.csv "$RUNNER_TEMP/coverage/history.csv"
+          python website/tools/slang-tests-ci/track.py \
+            --source "$GITHUB_WORKSPACE/slang" \
+            --run "$CI_RUN_ID" \
+            --out "$RUNNER_TEMP/coverage"
+          python website/tools/slang-tests-ci/publish_data.py \
+            "$RUNNER_TEMP/coverage" website/assets/data/slang-tests-ci
+      - name: Commit refreshed public data
+        if: steps.latest.outputs.changed == 'true'
+        working-directory: website
+        env:
+          CI_RUN_ID: ${{ steps.latest.outputs.run_id }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/data/slang-tests-ci
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh Slang CI test coverage for run $CI_RUN_ID"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Request Pages build
+        # This repository uses branch-based Pages. GITHUB_TOKEN pushes alone do
+        # not trigger a Pages build, so explicitly request it after refresh.
+        if: steps.latest.outputs.changed == 'true'
+        working-directory: website
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
