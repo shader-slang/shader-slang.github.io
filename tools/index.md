@@ -63,3 +63,11 @@ intro_image_hide_on_mobile: false
 </div>
 </div>
 </div>
+
+<div class="container">
+<div class="section">
+<h3>CI Test Coverage<hr></h3>
+<p>Explore which Slang tests run on each operating system and render API, with counts, percentages, and links to the CI evidence.</p>
+<a class="btn btn-primary" href="https://shader-slang.org/slang-ci-analytics/slang-tests-ci/">Explore CI test coverage</a>
+</div>
+</div>
